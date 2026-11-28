@@ -1,0 +1,68 @@
+---
+import Base from "../../layouts/Base.astro";
+import { aPesos } from "../../utils/moneda.js";
+import { traducir } from "../../utils/categorias.js";
+
+export async function getStaticPaths() {
+  const res = await fetch("https://fakestoreapi.com/products");
+  const productos = await res.json();
+  return productos.map((p) => ({ params: { id: String(p.id) }, props: { p } }));
+}
+const { p } = Astro.props;
+---
+<Base titulo={p.title}>
+  <main class="detalle">
+    <nav class="migas">
+      <a href="/">Catálogo</a> › <span>{traducir(p.category)}</span>
+    </nav>
+
+    <div class="columnas">
+      <div class="imagen">
+        <img src={p.image} alt={p.title} width="320" height="320" />
+      </div>
+
+      <div class="info">
+        <small class="cat">{traducir(p.category)}</small>
+        <h1>{p.title}</h1>
+        <p class="rating">★ {p.rating.rate} de 5 · {p.rating.count} reseñas</p>
+        <p class="precio">{aPesos(p.price)} <small>MXN</small></p>
+        <h2>Descripción</h2>
+        <p class="desc">{p.description}</p>
+        <a href="/" class="volver">← Volver al catálogo</a>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .detalle { max-width: 1000px; margin: 0 auto; padding: 2rem 1rem 0; }
+  .migas { color: var(--suave); font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .migas a:hover { color: var(--acento); }
+  .columnas { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2.5rem; align-items: start; }
+  .imagen {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+  }
+  .imagen img { max-width: 100%; height: auto; object-fit: contain; }
+  .cat { color: var(--acento); text-transform: uppercase; letter-spacing: 1px; }
+  h1 { margin: 0.4rem 0; font-size: 1.8rem; line-height: 1.2; }
+  .rating { color: #ffc857; margin: 0.5rem 0; }
+  .precio { font-size: 2.2rem; font-weight: 800; margin: 0.8rem 0 1.5rem; }
+  .precio small { font-size: 1rem; color: var(--suave); font-weight: 400; }
+  h2 { font-size: 1rem; color: var(--suave); text-transform: uppercase; letter-spacing: 1px; }
+  .desc { line-height: 1.6; color: var(--texto); }
+  .volver {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--acento2), var(--acento));
+    font-weight: 600;
+  }
+  @media (max-width: 720px) {
+    .columnas { grid-template-columns: 1fr; }
+  }
+</style>

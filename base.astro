@@ -1,0 +1,51 @@
+---
+const { titulo = "Catálogo" } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Catálogo de productos con precios en pesos mexicanos, hecho con Astro." />
+    <title>{titulo} | Tienda Astro</title>
+  </head>
+  <body>
+    <header class="nav">
+      <a href="/" class="marca">Tienda<span>Astro</span></a>
+      <span class="aviso">Precios en pesos mexicanos (MXN)</span>
+    </header>
+    <slot />
+    <footer class="pie">Actividad 1 · Interacción de Servicios Digitales · Hecho con Astro</footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --fondo: #0f1220;
+    --panel: #181c30;
+    --borde: #2a3052;
+    --texto: #e8eaf6;
+    --suave: #9aa3c7;
+    --acento: #ff5d8f;
+    --acento2: #7c5cff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+  }
+  a { color: inherit; text-decoration: none; }
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(15, 18, 32, 0.92);
+    border-bottom: 1px solid var(--borde);
+  }
+  .marca { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; }
+  .marca span { color: var(--acento); }
+  .aviso { font-size: 0.85rem; color: var(--suave); }
+  .pie { text-align: center; padding: 2rem 1rem; color: var(--suave); font-size: 0.85rem; border-top: 1px solid var(--borde); margin-top: 3rem; }
+</style>
